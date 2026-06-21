@@ -1,0 +1,34 @@
+<main>
+  <h1>Inventory</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Variant</th>
+        <th>SKU</th>
+        <th>Location</th>
+        <th>Available</th>
+        <th>Reserved</th>
+        <th>Committed</th>
+        <th>Remaining</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @inventory_items.each do |inventory_item| %>
+        <tr>
+          <td><%= inventory_item.variant.name %></td>
+          <td><%= inventory_item.variant.sku %></td>
+          <td><%= inventory_item.location.name %></td>
+          <td><%= inventory_item.available_quantity %></td>
+          <td><%= inventory_item.reserved_quantity %></td>
+          <td><%= inventory_item.committed_quantity %></td>
+          <td><%= inventory_item.remaining_quantity %></td>
+          <td><%= link_to "Edit", edit_inventory_item_path(inventory_item) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <p><%= link_to "Back to dashboard", root_path %></p>
+</main>

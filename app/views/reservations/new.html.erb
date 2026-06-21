@@ -1,0 +1,34 @@
+<main>
+  <h1>New Reservation</h1>
+
+  <%= form_with model: @reservation do |form| %>
+    <div>
+      <%= form.label :shop_id, "Shop" %>
+      <%= form.collection_select :shop_id, @shops, :id, :name %>
+    </div>
+
+    <div>
+      <%= form.label :variant_id, "Variant" %>
+      <%= form.collection_select :variant_id, @variants, :id, :name %>
+    </div>
+
+    <div>
+      <%= form.label :location_id, "Location" %>
+      <%= form.collection_select :location_id, @locations, :id, :name %>
+    </div>
+
+    <div>
+      <%= form.label :quantity %>
+      <%= form.number_field :quantity, min: 1 %>
+    </div>
+
+    <div>
+      <%= form.label :idempotency_key %>
+      <%= form.text_field :idempotency_key %>
+    </div>
+
+    <%= form.submit "Create Reservation" %>
+  <% end %>
+
+  <p><%= link_to "Back to Reservations", reservations_path %></p>
+</main>

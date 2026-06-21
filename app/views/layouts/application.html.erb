@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Inventory Reservation" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Inventory Reservation">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :application, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <%= link_to "Inventory Reservation", root_path, class: "site-title" %>
+
+        <nav class="site-navigation" aria-label="Main navigation">
+          <%= link_to "Dashboard", root_path %>
+          <%= link_to "Inventory", inventory_items_path %>
+          <%= link_to "Reservations", reservations_path %>
+          <%= link_to "New Reservation", new_reservation_path %>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <% if notice.present? %>
+        <p class="flash flash-notice" role="status"><%= notice %></p>
+      <% end %>
+
+      <% if alert.present? %>
+        <p class="flash flash-alert" role="alert"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>

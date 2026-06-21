@@ -1,0 +1,41 @@
+<main>
+  <h1>Edit Inventory</h1>
+
+  <dl>
+    <dt>Variant</dt>
+    <dd><%= @inventory_item.variant.name %> (<%= @inventory_item.variant.sku %>)</dd>
+
+    <dt>Location</dt>
+    <dd><%= @inventory_item.location.name %></dd>
+
+    <dt>Reserved quantity</dt>
+    <dd><%= @inventory_item.reserved_quantity %></dd>
+
+    <dt>Committed quantity</dt>
+    <dd><%= @inventory_item.committed_quantity %></dd>
+
+    <dt>Remaining quantity</dt>
+    <dd><%= @inventory_item.remaining_quantity %></dd>
+  </dl>
+
+  <% if @inventory_item.errors.any? %>
+    <div class="flash flash-alert" role="alert">
+      <ul>
+        <% @inventory_item.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @inventory_item do |form| %>
+    <div>
+      <%= form.label :available_quantity %>
+      <%= form.number_field :available_quantity, min: 0 %>
+    </div>
+
+    <%= form.submit "Update Inventory" %>
+  <% end %>
+
+  <p><%= link_to "Back to Inventory", inventory_items_path %></p>
+</main>

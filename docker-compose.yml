@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: inventory_reservation_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: inventory_reservation
+      POSTGRES_PASSWORD: inventory_reservation_password
+      POSTGRES_DB: inventory_reservation_development
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

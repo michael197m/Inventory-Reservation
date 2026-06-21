@@ -1,0 +1,61 @@
+<main>
+  <h1>Reservation <%= @reservation.id %></h1>
+
+  <dl>
+    <dt>Shop</dt>
+    <dd><%= @reservation.shop.name %></dd>
+
+    <dt>Variant</dt>
+    <dd><%= @reservation.variant.name %> (<%= @reservation.variant.sku %>)</dd>
+
+    <dt>Location</dt>
+    <dd><%= @reservation.location.name %></dd>
+
+    <dt>Quantity</dt>
+    <dd><%= @reservation.quantity %></dd>
+
+    <dt>Status</dt>
+    <dd><%= @reservation.status %></dd>
+
+    <dt>Idempotency key</dt>
+    <dd><%= @reservation.idempotency_key %></dd>
+
+    <dt>Expires at</dt>
+    <dd><%= @reservation.expires_at %></dd>
+
+    <dt>Created at</dt>
+    <dd><%= @reservation.created_at %></dd>
+  </dl>
+
+  <% if @reservation.reserved? %>
+    <%= button_to "Commit", commit_reservation_path(@reservation), method: :post %>
+    <%= button_to "Cancel", cancel_reservation_path(@reservation), method: :post %>
+  <% end %>
+
+  <h2>Audit Log</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Previous status</th>
+        <th>New status</th>
+        <th>Message</th>
+        <th>Created at</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @audit_logs.each do |audit_log| %>
+        <tr>
+          <td><%= audit_log.event %></td>
+          <td><%= audit_log.previous_status %></td>
+          <td><%= audit_log.new_status %></td>
+          <td><%= audit_log.message %></td>
+          <td><%= audit_log.created_at %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <p><%= link_to "Back to Reservations", reservations_path %></p>
+</main>

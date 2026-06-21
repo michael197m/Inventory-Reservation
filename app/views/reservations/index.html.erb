@@ -1,0 +1,72 @@
+<main>
+  <h1>Reservations</h1>
+
+  <p><%= link_to "New Reservation", new_reservation_path %></p>
+
+  <%= form_with url: reservations_path, method: :get do |form| %>
+    <div>
+      <%= form.label :status, "Filter by status" %>
+      <%= form.select :status,
+                      options_for_select(
+                        [ [ "All statuses", "" ] ] + Reservation::STATUSES.map { |status| [ status.titleize, status ] },
+                        @status_filter
+                      ) %>
+    </div>
+
+    <%= form.submit "Filter" %>
+  <% end %>
+
+  <p>
+    Current status:
+    <strong><%= @status_filter&.titleize || "All statuses" %></strong>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Shop</th>
+        <th>Variant</th>
+        <th>Location</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Idempotency key</th>
+        <th>Expires at</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @reservations.each do |reservation| %>
+        <tr>
+          <td><%= reservation.id %></td>
+          <td><%= reservation.shop.name %></td>
+          <td><%= reservation.variant.name %></td>
+          <td><%= reservation.location.name %></td>
+          <td><%= reservation.quantity %></td>
+          <td><%= reservation.status %></td>
+          <td><%= reservation.idempotency_key %></td>
+          <td><%= reservation.expires_at %></td>
+          <td><%= link_to "View", reservation_path(reservation) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <nav aria-label="Reservation pagination">
+    <% if @offset.positive? %>
+      <%= link_to "Previous",
+                  reservations_path(
+                    @pagination_params.merge(offset: [ @offset - @limit, 0 ].max)
+                  ) %>
+    <% end %>
+
+    <% if @reservations.size == @limit %>
+      <%= link_to "Next",
+                  reservations_path(
+                    @pagination_params.merge(offset: @offset + @limit)
+                  ) %>
+    <% end %>
+  </nav>
+
+  <p><%= link_to "Back to Dashboard", root_path %></p>
+</main>
